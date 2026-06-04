@@ -15,6 +15,15 @@ class Permission:
 
 
 @dataclass
+class ChildRole:
+    role_description: str
+
+    def to_dict(self):
+        result = asdict(self)
+        return result
+
+
+@dataclass
 class VeracodeRole:
     role_name: str
     role_description: str
