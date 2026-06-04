@@ -1,5 +1,5 @@
 from dataclasses import dataclass, field, asdict
-from typing import List, Dict, Any
+from typing import List
 
 
 @dataclass
@@ -9,7 +9,7 @@ class Permission:
     permission_description: str
     permission_types: List[str] = field(default_factory=list)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self):
         result = asdict(self)
         return result
 
