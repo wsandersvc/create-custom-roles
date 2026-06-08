@@ -1,0 +1,86 @@
+{
+  "roles": [
+    {
+      "role_name": "administrator",
+      "role_description": "Administrator",
+      "is_api": false,
+      "team_admin_manageable": false,
+      "jit_assignable": true,
+      "jit_assignable_default": false,
+      "permissions": [],
+      "child_roles": [
+        { "role_description": "Administrator" },
+        { "role_description": "Policy Administrator" },
+        { "role_description": "Security Lead" },
+        { "role_description": "Mitigation Approver" },
+        { "role_description": "Creator" }
+      ]
+    },
+    {
+      "role_name": "infosec",
+      "role_description": "Infosec",
+      "is_api": false,
+      "team_admin_manageable": false,
+      "jit_assignable": true,
+      "jit_assignable_default": false,
+      "permissions": [],
+      "child_roles": [
+        { "role_description": "Policy Administrator" },
+        { "role_description": "Security Lead" },
+        { "role_description": "Mitigation Approver" }
+      ]
+    },
+    {
+      "role_name": "practiceareaadmin",
+      "role_description": "Practice Area Admin",
+      "is_api": false,
+      "team_admin_manageable": false,
+      "jit_assignable": true,
+      "jit_assignable_default": false,
+      "permissions": [],
+      "child_roles": [
+        { "role_description": "Creator" },
+        { "role_description": "Analytics Creator" },
+        { "role_description": "Sandbox Administrator" },
+        { "role_description": "Submitter" },
+        { "role_description": "Sandbox User" },
+        { "role_description": "Reviewer" },
+        { "role_description": "Workspace Administrator" },
+        { "role_description": "Mitigation Approver" },
+        { "role_description": "Policy Administrator" }
+      ]
+    },
+    {
+      "role_name": "developer",
+      "role_description": "Developer",
+      "is_api": false,
+      "team_admin_manageable": true,
+      "jit_assignable": true,
+      "jit_assignable_default": true,
+      "permissions": [],
+      "child_roles": [
+        { "role_description": "Creator" },
+        { "role_description": "Analytics Creator" },
+        { "role_description": "Sandbox Administrator" },
+        { "role_description": "Security Insights" },
+        { "role_description": "Submitter" },
+        { "role_description": "Sandbox User" },
+        { "role_description": "Reviewer" }
+      ]
+    },
+    {
+      "role_name": "reviewer",
+      "role_description": "Reviewer",
+      "is_api": false,
+      "team_admin_manageable": true,
+      "jit_assignable": true,
+      "jit_assignable_default": true,
+      "permissions": [],
+      "child_roles": [
+        { "role_description": "Reviewer" },
+        { "role_description": "Submitter" },
+        { "role_description": "Security Insights" }
+      ]
+    }
+  ]
+}

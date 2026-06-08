@@ -2,7 +2,7 @@ from dataclasses import dataclass, field, asdict
 from typing import List
 import json
 import csv
-
+from veracode_api_py.identity import Roles
 
 @dataclass
 class Permission:
@@ -108,3 +108,28 @@ def load_roles_from_csv(file_path: str) -> List[VeracodeRole]:
             roles.append(role)
 
     return roles
+
+def main():
+    roles = load_roles_from_json("role_definitions.json")
+    for role in roles:
+        try:
+            Roles().create(
+                role_name=role.role_name,
+                role_description= role.role_description,
+                is_api=role.is_api,
+                jit_assignable=role.jit_assignable,
+                jit_assignable_default=role.jit_assignable_default,
+                permissions=[p.to_dict() for p in role.permissions],
+                child_roles=[cr.to_dict() for cr in role.child_roles]
+            )
+            print(f"Role {role.role_name} created successfully")
+        except Exception as e:
+            print(f"ERROR when creating role {role.role_name} {e}")
+        finally:
+            print("--------------------------------------")
+
+    print(roles)
+    pass
+
+if __name__ == "__main__":
+    main()
